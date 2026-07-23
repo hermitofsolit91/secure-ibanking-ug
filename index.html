@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internet Banking Login</title>
+  <style>
+    :root {
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-border: rgba(255, 255, 255, 0.48);
+      --text-primary: #213043;
+      --text-secondary: #5b687a;
+      --line: rgba(33, 48, 67, 0.18);
+      --accent: #1673e6;
+      --accent-dark: #125fbd;
+      --button: #1b6de2;
+      --button-hover: #155dc2;
+      --button-disabled: #c9d2df;
+      --button-disabled-text: #ffffff;
+      --footer-bg: #ffffff;
+      --shadow: 0 24px 60px rgba(8, 18, 33, 0.24);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text-primary);
+    }
+
+    body {
+      min-height: 100vh;
+      background: url("./image.jpg") center center / cover no-repeat fixed;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: rgba(10, 18, 29, 0.16);
+    }
+
+    .hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 32px 40px 24px;
+      gap: 24px;
+    }
+
+    .login-card {
+      width: min(380px, calc(100vw - 80px));
+      margin-left: auto;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 24px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .brand img {
+      height: 48px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      margin-bottom: 12px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 500;
+      color: #223147;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #233247;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .underline-input {
+      width: 100%;
+      border: 0;
+      border-bottom: 1.5px solid var(--line);
+      background: transparent;
+      padding: 8px 34px 8px 0;
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .underline-input::placeholder {
+      color: #8794a6;
+    }
+
+    .underline-input:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border: 0;
+      background: transparent;
+      color: #7c8897;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .toggle-password:hover,
+    .toggle-password:focus-visible {
+      color: var(--accent-dark);
+    }
+
+    .toggle-password svg,
+    .button-icon,
+    .spinner {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 2px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .checkbox-row input {
+      width: 14px;
+      height: 14px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .checkbox-row a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .checkbox-row a:hover,
+    .checkbox-row a:focus-visible {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    .message {
+      min-height: 1.2em;
+      margin: -8px 0 16px;
+      color: #bb1f2f;
+      font-size: 0.93rem;
+      line-height: 1.35;
+    }
+
+    .submit-button {
+      width: 100%;
+      border: 0;
+      border-radius: 9999px;
+      min-height: 40px;
+      padding: 0 22px;
+      background: var(--button);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 14px 24px rgba(27, 109, 226, 0.24);
+      transition: background-color 150ms ease, transform 150ms ease, opacity 150ms ease, box-shadow 150ms ease;
+    }
+
+    .submit-button:hover:not(:disabled) {
+      background: var(--button-hover);
+      transform: translateY(-1px);
+    }
+
+    .submit-button:disabled {
+      background: var(--button-disabled);
+      color: var(--button-disabled-text);
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+      opacity: 0.96;
+    }
+
+    .submit-button .spinner {
+      animation: spin 0.9s linear infinite;
+    }
+
+    .footer {
+      flex: 0 0 auto;
+      background: var(--footer-bg);
+      border-top: 1px solid rgba(33, 48, 67, 0.1);
+      padding: 16px 24px;
+    }
+
+    .footer-links {
+      margin: 0 auto;
+      max-width: 1280px;
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .login-card {
+        width: min(100%, 380px);
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        background-attachment: scroll;
+      }
+
+      .hero {
+        align-items: stretch;
+        padding: 16px;
+      }
+
+      .login-card {
+        width: 100%;
+        padding: 24px;
+        border-radius: 20px;
+      }
+
+      .brand h1 {
+        font-size: 20px;
+      }
+
+      .footer {
+        padding: 12px 14px 14px;
+      }
+
+      .footer-links {
+        justify-content: center;
+        row-gap: 10px;
+      }
+
+      .footer-links a {
+        white-space: normal;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="hero">
+      <section class="login-card" aria-labelledby="welcome-heading">
+        <div class="brand">
+          <img src="./logo.png" alt="Bank logo" />
+          <h1 id="welcome-heading">Welcome to Internet Banking</h1>
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="username">Username</label>
+            <input
+              id="username"
+              class="underline-input"
+              type="text"
+              name="username"
+              placeholder="Enter your Username"
+              autocomplete="username"
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input
+                id="password"
+                class="underline-input"
+                type="password"
+                name="password"
+                placeholder="Enter your Password"
+                autocomplete="current-password"
+              />
+              <button
+                id="toggle-password"
+                class="toggle-password"
+                type="button"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg id="eye-open" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M2.5 12s3.7-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.7 6.5-9.5 6.5S2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+                <svg id="eye-closed" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:none">
+                  <path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M10.6 10.6A3 3 0 0013.4 13.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M6.5 6.7C4.3 8.3 2.9 10.4 2.5 12c0 0 3.7 6.5 9.5 6.5 1.4 0 2.7-.2 3.9-.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M15.4 15.1C17.4 13.6 19 11.6 21.5 12c0 0-1.2-2-3.4-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="message" class="message" role="alert" aria-live="polite"></div>
+
+          <label class="checkbox-row" for="terms">
+            <input id="terms" type="checkbox" />
+            <span>
+              By logging in, I acknowledge reading and agreeing to the
+              <a href="#">terms, conditions</a> and <a href="#">privacy policy</a>.
+            </span>
+          </label>
+
+          <button id="login-button" class="submit-button" type="submit" disabled>
+            <span id="button-content">
+              Login
+              <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer" aria-label="Footer links">
+      <nav class="footer-links">
+        <a href="#">New to Internet Banking</a>
+        <a href="#">Account Opening for New Customer</a>
+        <a href="#">Our Products</a>
+        <a href="#">Branch and ATM Locator</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const termsCheckbox = document.getElementById('terms');
+    const loginButton = document.getElementById('login-button');
+    const buttonContent = document.getElementById('button-content');
+    const togglePasswordButton = document.getElementById('toggle-password');
+    const eyeOpen = document.getElementById('eye-open');
+    const eyeClosed = document.getElementById('eye-closed');
+    const message = document.getElementById('message');
+
+    const state = {
+      username: '',
+      password: '',
+      agreed: false,
+      showPassword: false,
+      loading: false,
+    };
+
+    function updateButtonState() {
+      const canSubmit =
+        !state.loading &&
+        state.agreed &&
+        state.username.trim().length > 0 &&
+        state.password.length > 0;
+
+      loginButton.disabled = !canSubmit;
+    }
+
+    function renderPasswordVisibility() {
+      const isVisible = state.showPassword;
+      passwordInput.type = isVisible ? 'text' : 'password';
+      togglePasswordButton.setAttribute('aria-pressed', String(isVisible));
+      togglePasswordButton.setAttribute('aria-label', isVisible ? 'Hide password' : 'Show password');
+      eyeOpen.style.display = isVisible ? 'none' : 'block';
+      eyeClosed.style.display = isVisible ? 'block' : 'none';
+    }
+
+    function setMessage(text = '') {
+      message.textContent = text;
+    }
+
+    function setLoading(isLoading) {
+      state.loading = isLoading;
+      usernameInput.disabled = isLoading;
+      passwordInput.disabled = isLoading;
+      termsCheckbox.disabled = isLoading;
+      togglePasswordButton.disabled = isLoading;
+
+      if (isLoading) {
+        buttonContent.innerHTML = '<svg class="spinner" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" opacity="0.25"></circle><path d="M20.5 12a8.5 8.5 0 0 0-8.5-8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>Logging in…';
+      } else {
+        buttonContent.innerHTML = 'Login<svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      }
+
+      updateButtonState();
+    }
+
+    function clearPasswordImmediately() {
+      state.password = '';
+      passwordInput.value = '';
+    }
+
+    function readResponseBody(response) {
+      const contentType = response.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        return response.json();
+      }
+      return Promise.resolve({});
+    }
+
+    usernameInput.addEventListener('input', (event) => {
+      state.username = event.target.value;
+      updateButtonState();
+    });
+
+    passwordInput.addEventListener('input', (event) => {
+      state.password = event.target.value;
+      updateButtonState();
+    });
+
+    termsCheckbox.addEventListener('change', (event) => {
+      state.agreed = event.target.checked;
+      updateButtonState();
+    });
+
+    togglePasswordButton.addEventListener('click', () => {
+      state.showPassword = !state.showPassword;
+      renderPasswordVisibility();
+      passwordInput.focus({ preventScroll: true });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (loginButton.disabled || state.loading) {
+        return;
+      }
+
+      setMessage('');
+      setLoading(true);
+
+      const payload = {
+        username: state.username.trim(),
+        password: state.password,
+      };
+
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          credentials: 'include',
+          body: JSON.stringify(payload),
+        });
+
+        if (response.ok) {
+          const data = await readResponseBody(response);
+          if (data && data.redirect) {
+            window.location.href = data.redirect;
+            return;
+          }
+
+          if (data && data.mfaRequired) {
+            window.dispatchEvent(new CustomEvent('bank-login:mfa-required', { detail: data }));
+            return;
+          }
+
+          window.dispatchEvent(new CustomEvent('bank-login:success', { detail: data }));
+          return;
+        }
+
+        clearPasswordImmediately();
+        const errorMap = {
+          401: 'Invalid username or password.',
+          423: 'Account locked. Contact support.',
+          429: 'Too many attempts. Try again shortly.',
+        };
+        setMessage(errorMap[response.status] || 'Something went wrong. Please try again.');
+      } catch (error) {
+        clearPasswordImmediately();
+        setMessage('Something went wrong. Please try again.');
+      } finally {
+        state.loading = false;
+        setLoading(false);
+      }
+    });
+
+    renderPasswordVisibility();
+    updateButtonState();
+  </script>
+</body>
+</html>
